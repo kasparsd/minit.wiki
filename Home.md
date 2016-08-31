@@ -5,7 +5,7 @@ Minit makes the following assumptions:
 
 Minit doesn't support any scripts in the `<head />`. The only options is to exclude the specific script from Minit completely:
 
-	add_filter( 'minit-exclude-js', function( $handles ) {
+	add_filter( 'minit-exclude-js', function ( $handles ) {
 		$exclude = array(
 			'script-handle-to-exclude',
 		);
