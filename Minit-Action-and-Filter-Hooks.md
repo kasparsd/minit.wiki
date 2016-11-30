@@ -46,6 +46,34 @@ Modify minited file URL-s.
 
 Change the content of minited files.
 
+```php
+add_filter( 'minit-content-js', 'minit_jsqueeze' );
+add_filter( 'minit-content-css', 'minit_cssmin' );
+
+function minit_jsqueeze( $javascript ) {
+
+    // https://github.com/tchwork/jsqueeze
+    require_once 'lib/JSqueeze.php';
+
+    $jz = new Patchwork\JSqueeze();
+    $content = $jz->squeeze( $javascript, true, true, false );
+
+    return $content;
+
+}
+
+function minit_cssmin( $stylesheet ) {
+
+    // https://github.com/tubalmartin/YUI-CSS-compressor-PHP-port
+    require_once 'lib/cssmin.php';
+    $compressor = new CSSmin();
+    $content = $compressor->run($content);
+
+    return $content;
+
+}
+```
+
 ### `minit-cache-expiration`
 
 Default cache expiration time of all minited files' data.
