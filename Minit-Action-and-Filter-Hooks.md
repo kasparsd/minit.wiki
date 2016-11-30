@@ -43,7 +43,7 @@ Cache expiration time of minited style's and script's data.
 
 Support custom directory structure.
 
-```
+```php
 add_filter( 'minit-asset-local-path', 'minit_custom_content_dir', 10, 2 );
 function minit_custom_content_dir( $local_path, $item_url ) {
 
