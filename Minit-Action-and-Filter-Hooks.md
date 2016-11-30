@@ -23,6 +23,21 @@ Disable async script loading. (boolean)
 
 Exclude specific style and script handles. (array)
 
+```php
+// Exclude handles that are known to cause problems
+add_filter( 'minit-exclude-js', 'minit_exclude_defaults' );
+
+function minit_exclude_defaults( $handles ) {
+
+	$exclude = array(
+		'this-is-a-handle-of-a-script-you-want-to-exclude',
+	);
+
+	return array_merge( $exclude, $handles );
+
+}
+```
+
 ### `minit-url-{css,js}`
 
 Modify minited file URL-s.
